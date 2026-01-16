@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Home Page";
+}
+
+    <h1 id="title">ASP.NET</h1>
+
+@*ciclo for*@
+<b>For</b>
+<ul>
+    @*la @ definisce un pezzo di c#*@
+    @for (int i = 0; i < 4; i++) 
+    {
+        @**@
+        int numPersona = i + 1;
+        <li>persona @numPersona</li>
+    }
+</ul>
+
+@*While*@
+<b>While</b>
+@{ @*apro il c#*@
+    int j = 0;
+    <ul>
+        @while (j++<4)
+        {
+            <li>persona @j</li>
+        }
+    </ul>
+    
+}
+
+@*If Else*@
+
+@if (false)
+{
+    <p>False</p>
+}
+else
+{
+    <p>True</p>
+}
+
+@*switch*@
+
+@switch (j)
+{
+    case 0: <li>j</li> break;
+    case 1: <li>j</li> break;
+    case 2: <li>j</li> break;
+    default: <li>default</li>break;
+}
+

@@ -1,0 +1,43 @@
+﻿@using ProgettoProva.Web.Models.Film
+@model List<ProgettoProva.Web.Models.Film.FilmDataGridItemViewModel>
+
+<table class="table  table-bordered">
+    <thead>
+    <tr>
+        <th>Azioni</th>
+        <th>Titolo</th>
+        <th>Data di Uscita</th>
+        
+        <th>Genere</th>
+        <th>Regista</th>
+        <th>Prouttore</th>
+        <th>Cast</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach(var film in Model)
+    {
+        <tr scope="row">
+            <td>@Html.ActionLink("Modifica","EditFilm","Film", new {  id = film.FilmId }, new { @class = "btn btn-primary" })</td>
+            <td>@film.Title</td>
+            <td>@film.ReleaseDate.ToString("dd/MM/yyyy")</td>
+            <td>@film.Genre</td>
+            <td>@film.Director</td>
+            <td>@film.Producer</td>
+            <td>
+                <ul class="list-group">
+                    @foreach(var actor in film.Cast)
+                    {
+                        <li class="list-group-item">@actor</li>
+                    }
+                </ul>
+            </td>
+        </tr>
+    }
+    <tr>
+        <td>
+            @Html.ActionLink("Crea Film", "RegisterFilm", "Film", new { area = "" }, new { @class = "btn btn-primary" })
+        </td>
+    </tr>
+    </tbody>
+</table>

@@ -1,0 +1,55 @@
+﻿@model ProgettoProva.Web.Models.Film.FilmViewModel
+@* gli errori vanno sui loro campi*@
+@if (!ViewData.ModelState.IsValid)
+{
+    @Html.ValidationSummary(false,"",new {@class="alert alert-danger"});
+}
+
+@*dichiaro i genere sotto menu tendina*@
+
+
+<h1>Aggiunta di un film</h1>
+@Html.Partial("FormFilm");
+
+
+
+
+@*sezione per lo script javascript*@
+@section scripts
+{
+    <script>
+        //registro se avviene un evento di click sul pulsante
+        //con js
+        //document.getElementById(' btnAddActor').addEventListener('click', function(e){
+        
+        //con jquery
+        $('#btnAddActor').on('click', function(e){
+            console.clear();
+            console.log('btnAddActor');
+            
+            //prendo tutti gli input dentro castlist
+            const numInputs = $('#CastList input').length;
+            console.log(length);
+            
+            //creando html che viene generato 
+            const html = '<input class="form-control mb-2 valid" id="Cast_'+ numInputs +'_"  name="Cast['+numInputs+']" type="text"\>';
+            $('#CastList').append(html);
+            
+            
+        });
+        
+        //rimuovere
+        $('#btnRemove').on('click', function(e){
+            console.clear();
+             $('#CastList input').last().remove();
+        })
+        
+    </script>
+}
+
+
+
+
+
+
+

@@ -1,0 +1,127 @@
+﻿@model ProgettoProva.Web.Models.Film.FilmViewModel
+
+@* gli errori vanno sui loro campi*@
+@if (!ViewData.ModelState.IsValid)
+{
+    @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" });
+}
+
+@*dichiaro i genere sotto menu tendina*@
+
+
+<h1>Aggiunta di un film</h1>
+@{
+    @*lista che supporta le select dell'html ogni elemento un possibile valore*@
+    //List<SelectListItem> Generi = new List<SelectListItem>()
+    //{
+    //    new SelectListItem(){Value = "Azione", Text = "Azione"}, //il valore è il valore passato mentre text quello visualizzato
+    //    new SelectListItem(){Value = "Horror", Text = "Horror"},
+    //    new SelectListItem(){Value = "Avventura", Text = "Avventura"},
+    //    new SelectListItem(){Value = "Romantico", Text = "Romantico"},
+    //};
+    List<SelectListItem> genreList = (List<SelectListItem>)ViewData["GenreListItems"];
+}
+<form method="post" class="d-flex flex-row form-control">
+
+    <div class="d-flex flex-column">
+
+        <div class="mb-3">
+            @*<input type="hidden" value="@Model.FilmId"/>*@
+            @*creo una label dinamica per lo username*@
+            @Html.LabelFor(m => m.Title)
+            @Html.TextBoxFor(m => m.Title, new { @class = "form-control " })
+            @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @*creo una label dinamica per lo username*@
+            @Html.LabelFor(m => m.ReleaseDate)
+            @Html.TextBoxFor(m => m.ReleaseDate,"{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+            @Html.ValidationMessageFor(m => m.ReleaseDate, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @*creo una label dinamica per lo username*@
+            @Html.LabelFor(m => m.Director)
+            @Html.TextBoxFor(m => m.Director, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Director, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @*creo una label dinamica per lo username*@
+            @Html.LabelFor(m => m.GenreId, "Genere")
+            @Html.DropDownListFor(m => m.GenreId, genreList, "--seleziona--", new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.GenreId, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @*creo una label dinamica per lo username*@
+            @Html.LabelFor(m => m.Producer)
+            @Html.TextBoxFor(m => m.Producer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Producer, "", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-3">Modifica</button>
+    </div>
+
+    <div class="mb-3 d-flex flex-column ms-5">
+        @Html.LabelFor(m => m.Cast)
+        <div id="CastList" class="d-grid row">
+            @for (int i = 0; i < Model.Cast.Count; i++)
+            {
+                @Html.TextBoxFor(m => m.Cast[i], new { @class = "form-control mb-2" });
+            }
+        </div>
+
+        <button type="button" id="btnAddActor" class="btn btn-outline-dark mb-3">Aggiungi attore</button>
+
+        <button type="button" id="btnRemove" class="btn btn-danger">Rimuovi Attore</button>
+
+        @*@Html.ValidationMessageFor(m => m.Cast, "", new { @class = "text-danger" })*@
+
+    </div>
+
+</form>
+
+
+
+
+@*sezione per lo script javascript*@
+@section scripts
+{
+    <script>
+        //registro se avviene un evento di click sul pulsante
+        //con js
+        //document.getElementById(' btnAddActor').addEventListener('click', function(e){
+
+        //con jquery
+        $('#btnAddActor').on('click', function (e) {
+            console.clear();
+            console.log('btnAddActor');
+
+            //prendo tutti gli input dentro castlist
+            const numInputs = $('#CastList input').length;
+            console.log(length);
+
+            //creando html che viene generato
+            const html = '<input class="form-control mb-2 valid" id="Cast_' + numInputs + '_"  name="Cast[' + numInputs + ']" type="text"\>';
+            $('#CastList').append(html);
+
+
+        });
+
+        //rimuovere
+        $('#btnRemove').on('click', function (e) {
+            console.clear();
+            $('#CastList input').last().remove();
+        })
+
+    </script>
+}
+
+
+
+
+
+
+
